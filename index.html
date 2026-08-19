@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behind the Screen</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111;
+      color: #f2eadf;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------- GENERAL SECTIONS ---------- */
+
+    section {
+      min-height: 100vh;
+      padding: 80px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    h1,
+    h2 {
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    .red {
+      color: #a82020;
+    }
+
+    .small-text {
+      font-size: 1rem;
+      opacity: 0.7;
+      margin-top: 30px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ---------- OPENING ---------- */
+
+    #opening {
+      text-align: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.95));
+    }
+
+    #opening h1 {
+      font-size: clamp(3rem, 9vw, 8rem);
+      max-width: 1000px;
+      line-height: 0.9;
+    }
+
+    .scroll-arrow {
+      font-size: 3rem;
+      margin-top: 50px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(15px);
+      }
+    }
+
+    /* ---------- COMMENTS ---------- */
+
+    #comments {
+      background: #e8dfd2;
+      color: #111;
+      min-height: 140vh;
+      overflow: hidden;
+    }
+
+    #comments h2 {
+      font-size: clamp(3rem, 7vw, 7rem);
+      margin-bottom: 60px;
+    }
+
+    .comment-area {
+      position: relative;
+      width: 100%;
+      min-height: 800px;
+    }
+
+    .comment {
+      position: absolute;
+      padding: 18px 28px;
+      font-weight: bold;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      text-transform: uppercase;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(40px) rotate(-2deg);
+      transition: 0.8s ease;
+    }
+
+    .comment.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .black-comment {
+      background: #111;
+      color: white;
+    }
+
+    .red-comment {
+      background: #a82020;
+      color: white;
+    }
+
+    .cream-comment {
+      background: #f3eadc;
+      color: #111;
+      border: 3px solid #111;
+    }
+
+    .c1 {
+      top: 5%;
+      left: 8%;
+      transform: rotate(-5deg);
+    }
+
+    .c2 {
+      top: 18%;
+      right: 5%;
+      transform: rotate(4deg);
+    }
+
+    .c3 {
+      top: 34%;
+      left: 25%;
+      transform: rotate(-2deg);
+    }
+
+    .c4 {
+      top: 50%;
+      right: 17%;
+      transform: rotate(5deg);
+    }
+
+    .c5 {
+      top: 67%;
+      left: 6%;
+      transform: rotate(-4deg);
+    }
+
+    .c6 {
+      top: 78%;
+      right: 4%;
+      transform: rotate(3deg);
+    }
+
+    /* ---------- SILENCE SECTION ---------- */
+
+    #silence {
+      background: #080808;
+      text-align: center;
+      align-items: center;
+      min-height: 130vh;
+    }
+
+    #silence p {
+      font-size: clamp(2.5rem, 6vw, 6rem);
+      max-width: 1000px;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1;
+      margin: 80px 0;
+    }
+
+    /* ---------- DATA SECTION ---------- */
+
+#data {
+  background: #e8dfd2;
+  color: #111;
+  text-align: center;
+  align-items: center;
+  gap: 70px;
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.data-intro {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: bold;
+  max-width: 900px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.stat-card {
+  width: min(850px, 90%);
+  padding: 50px;
+  border-top: 4px solid #111;
+  border-bottom: 4px solid #111;
+  position: relative;
+}
+
+.stat-card h2 {
+  font-size: clamp(5rem, 13vw, 11rem);
+  color: #a82020;
+  line-height: 0.9;
+}
+
+.stat-card p {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  max-width: 650px;
+  margin: 25px auto 0;
+  line-height: 1.6;
+}
+
+.data-ending {
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: bold;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.data-ending span {
+  color: #a82020;
+}
+
+    /* ---------- ISSUE ---------- */
+
+    #issue {
+      background: #f0e6d8;
+      color: #111;
+    }
+
+    #issue h2 {
+      font-size: clamp(3rem, 7vw, 7rem);
+      max-width: 1000px;
+    }
+
+    #issue p {
+      max-width: 750px;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      margin-top: 30px;
+    }
+
+    .issue-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+
+    .issue-btn {
+      border: 3px solid #111;
+      background: transparent;
+      padding: 18px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .issue-btn:hover {
+      background: #111;
+      color: white;
+    }
+
+    #issue-text {
+      margin-top: 35px;
+      min-height: 100px;
+      max-width: 700px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- CHOICE ---------- */
+
+    #choice {
+      background: #111;
+      text-align: center;
+      align-items: center;
+    }
+
+    #choice h2 {
+      font-size: clamp(3rem, 7vw, 7rem);
+    }
+
+    .choice-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 260px));
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .choice-btn {
+      padding: 25px 20px;
+      border: 2px solid #eee;
+      background: transparent;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .choice-btn:hover {
+      background: #a82020;
+      border-color: #a82020;
+      transform: translateY(-4px);
+    }
+
+    #response {
+      max-width: 650px;
+      min-height: 90px;
+      margin-top: 45px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- END ---------- */
+
+    #ending {
+      background: #e8dfd2;
+      color: #111;
+      text-align: center;
+      align-items: center;
+    }
+
+    #ending h2 {
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.9;
+    }
+
+    #ending h2 span {
+      color: #a82020;
+    }
+
+    #ending .final-line {
+      margin-top: 50px;
+      font-size: clamp(1.4rem, 3vw, 2.5rem);
+      max-width: 800px;
+      font-weight: bold;
+    }
+
+    .actions {
+      margin-top: 60px;
+      font-size: 1rem;
+      letter-spacing: 5px;
+      font-weight: bold;
+    }
+
+    /* ---------- ROUGH DECORATION ---------- */
+
+    .scribble {
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.08;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    .scribble.one {
+      top: 10%;
+      right: 5%;
+    }
+
+    .scribble.two {
+      bottom: 5%;
+      left: 3%;
+    }
+
+    /* ---------- MOBILE ---------- */
+
+    @media (max-width: 700px) {
+      section {
+        padding: 70px 7%;
+      }
+
+      .choice-buttons {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .choice-btn {
+        width: 100%;
+      }
+
+      .comment-area {
+        min-height: 950px;
+      }
+
+      .comment {
+        max-width: 75%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- OPENING -->
+  <section id="opening">
+    <h1>
+      YOU SCANNED IT.<br>
+      <span class="red">NOW LOOK BEHIND IT.</span>
+    </h1>
+
+    <p class="small-text">Scroll</p>
+
+    <div class="scroll-arrow">↓</div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section id="comments">
+
+    <div class="scribble one">X X X</div>
+
+    <h2>
+      It starts with<br>
+      <span class="red">one comment.</span>
+    </h2>
+
+    <div class="comment-area">
+
+      <div class="comment black-comment c1">
+        NO ONE CARES.
+      </div>
+
+      <div class="comment red-comment c2">
+        ATTENTION SEEKER.
+      </div>
+
+      <div class="comment cream-comment c3">
+        WHY POST THAT?
+      </div>
+
+      <div class="comment black-comment c4">
+        YOU'RE TOO MUCH.
+      </div>
+
+      <div class="comment red-comment c5">
+        STAY IN YOUR LANE.
+      </div>
+
+      <div class="comment cream-comment c6">
+        GO AWAY.
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SILENCE -->
+  <section id="silence">
+
+    <p>
+      To you,<br>
+      it was <span class="red">one comment.</span>
+    </p>
+
+    <p>
+      To her,<br>
+      it became <span class="red">hundreds.</span>
+    </p>
+
+  </section>
+
+  <!-- DATA / EVIDENCE SECTION -->
+<section id="data">
+
+  <p class="data-intro">
+    THIS ISN'T JUST ONLINE DRAMA.
+  </p>
+
+  <div class="stat-card">
+    <h2>58%</h2>
+    <p>
+      of girls and young women have experienced some form of online harassment.
+    </p>
+  </div>
+
+  <div class="stat-card">
+    <h2>73%</h2>
+    <p>
+      of women journalists in a UNESCO study experienced online violence through their work.
+    </p>
+  </div>
+
+  <div class="stat-card">
+    <h2>1 IN 3</h2>
+    <p>
+      women parliamentarians surveyed in the Asia-Pacific experienced online attacks.
+    </p>
+  </div>
+
+  <p class="data-ending">
+    DIFFERENT WOMEN.<br>
+    DIFFERENT PLATFORMS.<br>
+    <span>SAME PROBLEM.</span>
+  </p>
+
+</section>
+
+  <!-- ISSUE -->
+  <section id="issue">
+
+    <div class="scribble two">/////</div>
+
+    <h2>
+      DIGITAL VIOLENCE<br>
+      <span class="red">AGAINST WOMEN.</span>
+    </h2>
+
+    <p>
+      Online abuse can silence women, push them out of digital spaces
+      and make them feel unsafe simply for having a voice.
+    </p>
+
+    <div class="issue-buttons">
+
+      <button class="issue-btn" onclick="showIssue('girls')">
+        Girls
+      </button>
+
+      <button class="issue-btn" onclick="showIssue('voices')">
+        Voices
+      </button>
+
+      <button class="issue-btn" onclick="showIssue('public')">
+        Public Life
+      </button>
+
+    </div>
+
+    <div id="issue-text">
+      Select a word.
+    </div>
+
+  </section>
+
+  <!-- CHOICE -->
+  <section id="choice">
+
+    <h2>
+      WHAT WOULD<br>
+      <span class="red">YOU DO?</span>
+    </h2>
+
+    <div class="choice-buttons">
+
+      <button class="choice-btn" onclick="makeChoice('ignore')">
+        Ignore It
+      </button>
+
+      <button class="choice-btn" onclick="makeChoice('like')">
+        Like It
+      </button>
+
+      <button class="choice-btn" onclick="makeChoice('report')">
+        Report It
+      </button>
+
+      <button class="choice-btn" onclick="makeChoice('speak')">
+        Speak Up
+      </button>
+
+    </div>
+
+    <div id="response">
+      Your choice matters.
+    </div>
+
+  </section>
+
+  <!-- ENDING -->
+  <section id="ending">
+
+    <h2>
+      BE KIND.<br>
+      <span>BE HUMAN.</span>
+    </h2>
+
+    <p class="final-line">
+      A screen does not make your words less real.
+    </p>
+
+    <p class="actions">
+      REPORT • SUPPORT • SPEAK UP
+    </p>
+
+  </section>
+
+  <script>
+
+    // Makes comments appear when the user scrolls to them
+    const comments = document.querySelectorAll(".comment");
+
+    const commentObserver = new IntersectionObserver((entries) => {
+
+      entries.forEach((entry, index) => {
+
+        if (entry.isIntersecting) {
+
+          comments.forEach((comment, i) => {
+
+            setTimeout(() => {
+              comment.classList.add("show");
+            }, i * 300);
+
+          });
+
+        }
+
+      });
+
+    });
+
+    commentObserver.observe(document.querySelector(".comment-area"));
+
+
+    // Shows different information when the audience clicks each word
+    function showIssue(type) {
+
+      const issueText = document.getElementById("issue-text");
+
+      if (type === "girls") {
+
+        issueText.innerHTML =
+          "<strong>GIRLS:</strong> Young women can experience harassment simply for posting, speaking or participating online.";
+
+      }
+
+      if (type === "voices") {
+
+        issueText.innerHTML =
+          "<strong>VOICES:</strong> Digital violence can pressure women into becoming quieter, deleting content or leaving online spaces.";
+
+      }
+
+      if (type === "public") {
+
+        issueText.innerHTML =
+          "<strong>PUBLIC LIFE:</strong> Women who speak publicly, including journalists, activists and leaders, can become major targets of online abuse.";
+
+      }
+
+    }
+
+
+    // Responds to the audience's choice
+    function makeChoice(choice) {
+
+      const response = document.getElementById("response");
+
+      if (choice === "ignore") {
+
+        response.innerHTML =
+          "Ignoring abuse can allow it to continue.";
+
+      }
+
+      if (choice === "like") {
+
+        response.innerHTML =
+          "A like can help harmful content spread further.";
+
+      }
+
+      if (choice === "report") {
+
+        response.innerHTML =
+          "<strong>REPORT IT.</strong> Taking action can help remove abusive content and protect others.";
+
+      }
+
+      if (choice === "speak") {
+
+        response.innerHTML =
+          "<strong>SPEAK UP.</strong> Supporting someone can remind them that they are not facing the abuse alone.";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
